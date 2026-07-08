@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ivory Dental Studio | Premium Dental Care</title>
+  <meta name="description" content="Premium dental clinic website with appointment booking, services, doctors, testimonials, emergency contact and FAQ." />
+
+  <style>
+    :root {
+      --bg: #f7fbfc;
+      --white: #ffffff;
+      --dark: #0e2a36;
+      --muted: #5d727b;
+      --primary: #00a9b7;
+      --primary-dark: #007c88;
+      --gold: #d6a85f;
+      --soft: #e8f7f8;
+      --border: rgba(14, 42, 54, 0.1);
+      --shadow: 0 24px 70px rgba(14, 42, 54, 0.12);
+      --radius: 28px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    .top-bar {
+      background: var(--dark);
+      color: white;
+      font-size: 14px;
+      padding: 10px 0;
+    }
+
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 251, 252, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary), #8fe7ec);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 24px;
+      box-shadow: 0 10px 30px rgba(0, 169, 183, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 800;
+      transition: 0.25s ease;
+      font-size: 15px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 16px 32px rgba(0, 169, 183, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 42px rgba(0, 169, 183, 0.34);
+    }
+
+    .btn-light {
+      background: white;
+      color: var(--dark);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      padding: 84px 0 52px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(0, 169, 183, 0.22), transparent 68%);
+      right: -160px;
+      top: -150px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(14, 42, 54, 0.06);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 0.98;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--gold));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 630px;
+      color: var(--muted);
+      font-size: 19px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 620px;
+    }
+
+    .trust-card {
+      background: white;
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 40px rgba(14, 42, 54, 0.06);
+    }
+
+    .trust-card strong {
+      display: block;
+      font-size: 24px;
+      color: var(--dark);
+    }
+
+    .trust-card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, white, #effbfc);
+      border: 1px solid var(--border);
+      border-radius: 38px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .clinic-visual {
+      min-height: 520px;
+      border-radius: 30px;
+      background:
+        linear-gradient(rgba(14, 42, 54, 0.1), rgba(14, 42, 54, 0.35)),
+        url("https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .floating-box {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      padding: 22px;
+      border-radius: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .floating-box h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .floating-box p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 86px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .section-title span {
+      color: var(--primary-dark);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 13px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -1.8px;
+      margin: 10px 0 14px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card,
+    .doctor-card,
+    .testimonial,
+    .faq-item,
+    .appointment-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 54px rgba(14, 42, 54, 0.07);
+    }
+
+    .service-card {
+      padding: 30px;
+      transition: 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      color: var(--primary-dark);
+      font-size: 28px;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .service-card ul {
+      list-style: none;
+      color: var(--muted);
+      display: grid;
+      gap: 8px;
+      font-size: 15px;
+    }
+
+    .service-card li::before {
+      content: "✓ ";
+      color: var(--primary-dark);
+      font-weight: 900;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .image-panel {
+      min-height: 500px;
+      border-radius: 38px;
+      background:
+        linear-gradient(rgba(14, 42, 54, 0.05), rgba(14, 42, 54, 0.25)),
+        url("https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .feature {
+      display: flex;
+      gap: 16px;
+      padding: 22px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+
+    .feature b {
+      font-size: 18px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .doctor-card {
+      overflow: hidden;
+    }
+
+    .doctor-photo {
+      height: 310px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .doctor-card .content {
+      padding: 24px;
+    }
+
+    .doctor-card h3 {
+      font-size: 22px;
+    }
+
+    .doctor-card p {
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .appointment {
+      background: linear-gradient(135deg, #e8f7f8, #ffffff);
+    }
+
+    .appointment-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .appointment-copy h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -1.8px;
+      margin-bottom: 18px;
+    }
+
+    .appointment-copy p {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 22px;
+    }
+
+    .emergency-box {
+      background: var(--dark);
+      color: white;
+      border-radius: 26px;
+      padding: 24px;
+      margin-top: 22px;
+    }
+
+    .emergency-box span {
+      color: #9deff4;
+      font-weight: 900;
+    }
+
+    form {
+      padding: 30px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #fbffff;
+      font: inherit;
+      outline: none;
+      color: var(--dark);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0, 169, 183, 0.1);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .success-message {
+      display: none;
+      padding: 14px 18px;
+      background: #e6fbef;
+      color: #11763c;
+      border-radius: 16px;
+      font-weight: 800;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .testimonial {
+      padding: 28px;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .testimonial p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .faq-list {
+      max-width: 820px;
+      margin: auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      border: 0;
+      background: white;
+      color: var(--dark);
+      padding: 22px 24px;
+      font: inherit;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 24px 24px;
+      color: var(--muted);
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .contact-strip {
+      background: var(--dark);
+      color: white;
+      border-radius: 38px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .contact-strip h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -1.4px;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 10px;
+      color: #d8eff2;
+    }
+
+    footer {
+      padding: 42px 0;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      border: 0;
+      background: white;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 200;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.18);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        position: fixed;
+        top: 82px;
+        left: 4%;
+        right: 4%;
+        background: white;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        border-radius: 24px;
+        padding: 22px;
+        flex-direction: column;
+        align-items: stretch;
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero-grid,
+      .split,
+      .appointment-grid,
+      .contact-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .doctors-grid,
+      .testimonials,
+      .trust-row {
+        grid-template-columns: 1fr;
+      }
+
+      .clinic-visual,
+      .image-panel {
+        min-height: 420px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        letter-spacing: -1.6px;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .top-bar {
+        display: none;
+      }
+
+      nav {
+        height: 72px;
+      }
+
+      .nav-links {
+        top: 72px;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .floating-box {
+        position: static;
+        margin: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .clinic-visual {
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .contact-strip,
+      form {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-bar">
+    <div class="container">
+      <div>Open Mon–Sat: 9:00 AM – 7:00 PM</div>
+      <div>Emergency Dental Care: +91 98765 43210</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">
+          <span class="logo-mark">✦</span>
+          Ivory Dental Studio
+        </a>
+
+        <button class="mobile-menu-btn" id="menuBtn">☰</button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#services">Services</a>
+          <a href="#about">Why Us</a>
+          <a href="#doctors">Doctors</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+          <a href="#appointment" class="btn btn-primary">Book Appointment</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Premium Smile Care • Advanced Dentistry</div>
+          <h1>Designing healthier, brighter <span class="gradient-text">smiles.</span></h1>
+          <p>
+            A modern dental clinic experience focused on comfort, precision and beautiful results.
+            From routine checkups to cosmetic smile makeovers, your care is handled with premium attention.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#appointment" class="btn btn-primary">Book Your Visit</a>
+            <a href="tel:+919876543210" class="btn btn-light">Call Clinic</a>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-card">
+              <strong>15k+</strong>
+              <span>Happy smiles</span>
+            </div>
+            <div class="trust-card">
+              <strong>12+</strong>
+              <span>Years experience</span>
+            </div>
+            <div class="trust-card">
+              <strong>4.9★</strong>
+              <span>Patient rating</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="clinic-visual">
+            <div class="floating-box">
+              <div>
+                <h3>Same-day appointments</h3>
+                <p>Quick consultation slots for urgent dental concerns.</p>
+              </div>
+              <a href="#appointment" class="btn btn-primary">Reserve</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-title">
+          <span>Our Services</span>
+          <h2>Complete dental care under one premium roof.</h2>
+          <p>Essential, cosmetic and advanced dental treatments delivered in a calm, clean and modern environment.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="icon">🦷</div>
+            <h3>General Dentistry</h3>
+            <p>Routine care to protect your oral health and prevent future problems.</p>
+            <ul>
+              <li>Dental checkup</li>
+              <li>Cleaning & polishing</li>
+              <li>Tooth fillings</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">✨</div>
+            <h3>Cosmetic Dentistry</h3>
+            <p>Premium smile enhancement treatments for a more confident look.</p>
+            <ul>
+              <li>Teeth whitening</li>
+              <li>Smile designing</li>
+              <li>Veneers</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">🛡️</div>
+            <h3>Root Canal Care</h3>
+            <p>Pain-relief focused treatment using precise and comfortable techniques.</p>
+            <ul>
+              <li>Painless RCT</li>
+              <li>Crown placement</li>
+              <li>Tooth restoration</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">😁</div>
+            <h3>Braces & Aligners</h3>
+            <p>Modern alignment solutions for adults, teens and children.</p>
+            <ul>
+              <li>Clear aligners</li>
+              <li>Metal braces</li>
+              <li>Smile correction</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">🔩</div>
+            <h3>Dental Implants</h3>
+            <p>Permanent tooth replacement options with natural-looking results.</p>
+            <ul>
+              <li>Single tooth implant</li>
+              <li>Full mouth rehab</li>
+              <li>Implant crowns</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">🚨</div>
+            <h3>Emergency Care</h3>
+            <p>Quick support for sudden pain, broken teeth and urgent dental issues.</p>
+            <ul>
+              <li>Tooth pain relief</li>
+              <li>Broken tooth care</li>
+              <li>Swelling treatment</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container split">
+        <div class="image-panel"></div>
+
+        <div>
+          <div class="section-title" style="text-align:left;margin:0 0 28px;">
+            <span>Why Choose Us</span>
+            <h2>Luxury comfort with clinical precision.</h2>
+            <p>Every detail is designed to make dental care feel easier, safer and more reassuring.</p>
+          </div>
+
+          <div class="feature-list">
+            <div class="feature">
+              <div class="icon" style="margin:0;">✓</div>
+              <div>
+                <b>Advanced equipment</b>
+                <p>Modern tools for accurate diagnosis, safer procedures and better patient comfort.</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="icon" style="margin:0;">✓</div>
+              <div>
+                <b>Transparent treatment plans</b>
+                <p>Clear explanation of procedures, timelines and pricing before treatment begins.</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="icon" style="margin:0;">✓</div>
+              <div>
+                <b>Calm patient experience</b>
+                <p>Clean interiors, soft ambience and gentle care for anxious patients and families.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="doctors">
+      <div class="container">
+        <div class="section-title">
+          <span>Our Specialists</span>
+          <h2>Experienced dentists for every smile need.</h2>
+          <p>A friendly team focused on long-term dental health and natural-looking results.</p>
+        </div>
+
+        <div class="doctors-grid">
+          <div class="doctor-card">
+            <div class="doctor-photo" style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="content">
+              <h3>Dr. Ananya Menon</h3>
+              <p>Chief Dental Surgeon • Cosmetic Dentistry</p>
+            </div>
+          </div>
+
+          <div class="doctor-card">
+            <div class="doctor-photo" style="background-image:url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="content">
+              <h3>Dr. Rahul Nair</h3>
+              <p>Implantologist • Root Canal Specialist</p>
+            </div>
+          </div>
+
+          <div class="doctor-card">
+            <div class="doctor-photo" style="background-image:url('https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="content">
+              <h3>Dr. Meera Iyer</h3>
+              <p>Orthodontist • Braces & Aligners</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section appointment" id="appointment">
+      <div class="container appointment-grid">
+        <div class="appointment-copy">
+          <span class="badge">Book Online</span>
+          <h2>Schedule your dental appointment in minutes.</h2>
+          <p>
+            Fill the form and our clinic team will contact you to confirm the slot.
+            You can connect this form to WhatsApp, Google Sheets, Firebase or your backend later.
+          </p>
+
+          <div class="emergency-box">
+            <h3>Need urgent help?</h3>
+            <p>Call our emergency desk: <span>+91 98765 43210</span></p>
+          </div>
+        </div>
+
+        <div class="appointment-card">
+          <form id="appointmentForm">
+            <div class="success-message" id="successMessage">
+              Appointment request received. Our team will contact you soon.
+            </div>
+
+            <div class="form-row">
+              <input type="text" id="name" placeholder="Full Name" required />
+              <input type="tel" id="phone" placeholder="Phone Number" required />
+            </div>
+
+            <div class="form-row">
+              <input type="email" id="email" placeholder="Email Address" />
+              <select id="service" required>
+                <option value="">Select Service</option>
+                <option>Dental Checkup</option>
+                <option>Teeth Cleaning</option>
+                <option>Root Canal</option>
+                <option>Braces / Aligners</option>
+                <option>Dental Implant</option>
+                <option>Cosmetic Dentistry</option>
+                <option>Emergency Dental Care</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <input type="date" id="date" required />
+              <select id="time" required>
+                <option value="">Preferred Time</option>
+                <option>09:00 AM - 11:00 AM</option>
+                <option>11:00 AM - 01:00 PM</option>
+                <option>02:00 PM - 04:00 PM</option>
+                <option>04:00 PM - 07:00 PM</option>
+              </select>
+            </div>
+
+            <textarea id="message" placeholder="Tell us about your concern"></textarea>
+
+            <button type="submit" class="btn btn-primary">Submit Appointment Request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <span>Patient Stories</span>
+          <h2>Trusted by families and professionals.</h2>
+        </div>
+
+        <div class="testimonials">
+          <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p>Beautiful clinic, very calm experience and the treatment was explained clearly before starting.</p>
+            <strong>Priya S.</strong>
+          </div>
+
+          <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p>I went for tooth pain and got quick relief. The doctor was gentle and professional.</p>
+            <strong>Arjun K.</strong>
+          </div>
+
+          <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p>My smile makeover result looks natural. Premium service from consultation to follow-up.</p>
+            <strong>Nisha R.</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-title">
+          <span>FAQ</span>
+          <h2>Common questions before your visit.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item active">
+            <button class="faq-question">Do I need an appointment? <span>+</span></button>
+            <div class="faq-answer">Appointments are recommended, but emergency cases can call the clinic directly for quick availability.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Is root canal treatment painful? <span>+</span></button>
+            <div class="faq-answer">Modern root canal treatment is usually comfortable with proper local anaesthesia and advanced techniques.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Do you provide teeth whitening? <span>+</span></button>
+            <div class="faq-answer">Yes, we provide professional teeth whitening and smile enhancement treatments after dental evaluation.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Can children visit the clinic? <span>+</span></button>
+            <div class="faq-answer">Yes, the clinic supports family dental care including children’s checkups and preventive treatments.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-strip">
+          <div>
+            <h2>Ready for a better dental experience?</h2>
+            <p style="color:#d8eff2;margin-top:12px;">Visit Ivory Dental Studio for premium, calm and reliable dental care.</p>
+          </div>
+
+          <div class="contact-details">
+            <strong>Ivory Dental Studio</strong>
+            <span>MG Road, Kochi, Kerala</span>
+            <span>Phone: +91 98765 43210</span>
+            <span>Email: hello@ivorydental.in</span>
+            <a href="#appointment" class="btn btn-primary" style="margin-top:10px;">Book Appointment</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>© 2026 Ivory Dental Studio. All rights reserved.</div>
+      <div>Designed for premium dental clinics.</div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/919876543210?text=Hi%20I%20want%20to%20book%20a%20dental%20appointment" target="_blank" aria-label="WhatsApp">☘</a>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("active"));
+    });
+
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.parentElement;
+        item.classList.toggle("active");
+      });
+    });
+
+    const form = document.getElementById("appointmentForm");
+    const successMessage = document.getElementById("successMessage");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const appointment = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        email: document.getElementById("email").value,
+        service: document.getElementById("service").value,
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value,
+        message: document.getElementById("message").value,
+        createdAt: new Date().toISOString()
+      };
+
+      const savedAppointments = JSON.parse(localStorage.getItem("dentalAppointments") || "[]");
+      savedAppointments.push(appointment);
+      localStorage.setItem("dentalAppointments", JSON.stringify(savedAppointments));
+
+      successMessage.style.display = "block";
+      form.reset();
+
+      setTimeout(() => {
+        successMessage.style.display = "none";
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
