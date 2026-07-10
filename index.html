@@ -635,20 +635,44 @@
       cursor: pointer;
     }
 
-    .whatsapp-float {
+    .floating-contact-buttons {
       position: fixed;
       right: 20px;
       bottom: 20px;
       z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .floating-contact-btn {
       width: 58px;
       height: 58px;
       border-radius: 50%;
-      background: #25d366;
       color: white;
       display: grid;
       place-items: center;
-      font-size: 28px;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.18);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .floating-contact-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.24);
+    }
+
+    .call-float {
+      background: linear-gradient(135deg, #0b7dda, #075fa8);
+    }
+
+    .whatsapp-float {
+      background: #25d366;
+    }
+
+    .floating-contact-btn svg {
+      width: 29px;
+      height: 29px;
+      display: block;
     }
 
     @media (max-width: 900px) {
@@ -795,7 +819,7 @@
 
           <div class="hero-actions">
             <a href="#appointment" class="btn btn-primary">Book Your Visit</a>
-            <a href="tel:+919876543210" class="btn btn-light">Call Clinic</a>
+            <a href="tel:+917559940647" class="btn btn-light">Call Clinic</a>
           </div>
 
           <div class="trust-row">
@@ -994,7 +1018,7 @@
 
           <div class="emergency-box">
             <h3>Need urgent help?</h3>
-            <p>Call our emergency desk: <span>+91 98765 43210</span></p>
+            <p>Call our emergency desk: <span>+91 75599 40647</span></p>
           </div>
         </div>
 
@@ -1113,7 +1137,7 @@
           <div class="contact-details">
             <strong>Ivory Dental Studio</strong>
             <span>MG Road, Kochi, Kerala</span>
-            <span>Phone: +91 98765 43210</span>
+            <span>Phone: +91 75599 40647</span>
             <span>Email: hello@ivorydental.in</span>
             <a href="#appointment" class="btn btn-primary" style="margin-top:10px;">Book Appointment</a>
           </div>
@@ -1129,7 +1153,27 @@
     </div>
   </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/919876543210?text=Hi%20I%20want%20to%20book%20a%20dental%20appointment" target="_blank" aria-label="WhatsApp">☘</a>
+  <div class="floating-contact-buttons">
+  <a class="floating-contact-btn call-float"
+     href="tel:+917559940647"
+     aria-label="Call clinic"
+     title="Call clinic">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/>
+    </svg>
+  </a>
+
+  <a class="floating-contact-btn whatsapp-float"
+     href="https://wa.me/917559940647?text=Hi%20I%20want%20to%20book%20a%20dental%20appointment"
+     target="_blank"
+     rel="noopener"
+     aria-label="WhatsApp"
+     title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M12 2a9.8 9.8 0 0 0-8.38 14.88L2 22l5.28-1.56A9.83 9.83 0 1 0 12 2Zm0 17.8c-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.13.92.95-3.03-.2-.31A7.75 7.75 0 1 1 12 19.8Zm4.26-5.8c-.23-.12-1.38-.68-1.59-.76-.21-.08-.36-.12-.52.12-.15.23-.6.76-.74.91-.13.16-.27.18-.5.06-.23-.12-.98-.36-1.87-1.15-.69-.61-1.16-1.37-1.29-1.6-.14-.23-.02-.36.1-.48.11-.1.23-.27.35-.4.12-.14.16-.23.23-.39.08-.15.04-.29-.02-.4-.06-.12-.52-1.25-.71-1.71-.19-.45-.38-.39-.52-.4h-.44c-.16 0-.4.06-.61.29-.21.23-.8.78-.8 1.91 0 1.12.82 2.21.93 2.36.12.16 1.62 2.48 3.93 3.48.55.24.98.38 1.32.49.56.18 1.06.15 1.46.09.45-.07 1.38-.56 1.57-1.1.19-.55.19-1.01.13-1.11-.06-.1-.21-.15-.44-.27Z"/>
+    </svg>
+  </a>
+</div>
 
   <script>
     const menuBtn = document.getElementById("menuBtn");
@@ -1171,8 +1215,17 @@
       savedAppointments.push(appointment);
       localStorage.setItem("dentalAppointments", JSON.stringify(savedAppointments));
 
-      successMessage.style.display = "block";
-      form.reset();
+      const whatsappMessage = `*New Dental Appointment Request*%0A%0A`
++`*Name:* ${appointment.name}%0A`
++`*Phone:* ${appointment.phone}%0A`
++`*Email:* ${appointment.email || '-'}%0A`
++`*Service:* ${appointment.service}%0A`
++`*Preferred Date:* ${appointment.date}%0A`
++`*Preferred Time:* ${appointment.time}%0A`
++`*Concern:* ${appointment.message || '-'}%0A`;
+window.open(`https://wa.me/917559940647?text=${whatsappMessage}`,'_blank');
+successMessage.style.display = "block";
+form.reset();
 
       setTimeout(() => {
         successMessage.style.display = "none";
